@@ -26,6 +26,8 @@ def parse_amount(value):
         raise ValueError("bad amount") from None
     if not amount.is_finite() or amount <= 0:
         raise ValueError("bad amount")
+    if amount.as_tuple().exponent < -2:
+        raise ValueError("bad amount")
     return amount
 
 

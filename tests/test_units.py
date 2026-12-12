@@ -21,7 +21,7 @@ def test_parse_amount_accepts_valid_values():
 
 
 @pytest.mark.parametrize(
-    "bad", ["abc", "", "0", "-1", None, True, [], {}, float("nan"), float("inf")]
+    "bad", ["abc", "", "0", "-1", "10.999", "1.234", None, True, [], {}, float("nan"), float("inf")]
 )
 def test_parse_amount_rejects_bad_values(bad):
     with pytest.raises(ValueError):
@@ -38,7 +38,13 @@ def test_money_helpers_format_two_decimals():
 def test_payload_builders():
     assert group_payload(1, "Trip", ["A"]) == {"id": 1, "name": "Trip", "participants": ["A"]}
     expense = expense_payload(2, "A", "5.00", "cab", ["A"])
-    assert expense == {"id": 2, "payer": "A", "amount": "5.00", "description": "cab", "participants": ["A"]}
+    assert expense == {
+        "id": 2,
+        "payer": "A",
+        "amount": "5.00",
+        "description": "cab",
+        "participants": ["A"],
+    }
     assert transfer_payload("A", "B", "1.00") == {"from": "A", "to": "B", "amount": "1.00"}
 
 

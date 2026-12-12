@@ -22,7 +22,7 @@ def test_bad_group_body_is_refused(client, payload):
 
 @pytest.mark.parametrize(
     "amount",
-    ["abc", "", "0.00", "0", "-5.00", "-0.01", "$5", None, [], {}, True],
+    ["abc", "", "0.00", "0", "-5.00", "-0.01", "$5", "10.999", "1.234", None, [], {}, True],
 )
 def test_bad_amount_is_refused(client, group, amount):
     group_id = group()["id"]
